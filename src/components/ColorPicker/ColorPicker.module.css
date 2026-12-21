@@ -1,0 +1,268 @@
+.container
+{
+	position: relative;
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--color-line);
+	border-radius: 10px;
+	cursor: pointer;
+	background: 
+		linear-gradient(
+			var(--overlay-color), 
+			var(--overlay-color)
+		), 
+		var(--checker-8);
+}
+
+.colorPicker
+{
+	--color1: #52525247;
+	--color2: #747474;
+	--bg: #52525226;
+
+	--transparencySliderBG: red;
+
+	width: 200px;
+	height: fit-content;
+	position: relative;
+	top: 100%;
+	left: -100%;
+	z-index: 10;
+
+	padding: 12px;
+	border: 1px solid var(--color1);
+	border-radius: 10px;
+
+	background: white;
+	user-select: none !important;
+}
+
+.border
+{
+	width: 100%;
+	height: 1px;
+	margin: 10px 0;
+	background: var(--color1);
+}
+
+.iconWrapper
+{
+	width: 32px;
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: transparent;
+}
+
+.closeBtn
+{
+	margin-left: auto;
+	padding: 0;
+	border: none;
+	color: inherit;
+	background-color: transparent;
+}
+
+.closeBtn:hover
+{
+	background: var(--bg);
+	cursor: pointer;
+}
+
+.closeBtn:hover .icon
+{
+	color: var(--color2);
+}
+
+.icon
+{
+	display: block;
+	width: 18px;
+	aspect-ratio: 1;
+	color: var(--color1);
+}
+
+.palette
+{
+	width: 100%;
+	aspect-ratio: 1;
+	position: relative;
+	cursor: crosshair;
+	margin-bottom: 20px;
+	touch-action: none;
+	user-select: none;
+}
+
+.palette>.handle
+{
+	position: absolute;
+	inset: 0;
+	width: 20px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	border: 3px solid white;
+	background: var(--selectedColor);
+	transform: translate3d(-50%, -50%, 0);
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+	cursor: grab;
+}
+
+.palette>.handle:active { cursor: grabbing; }
+
+.sliders
+{
+	margin-top: 15px;
+}
+
+.sliderWrapper
+{
+	position: relative;
+	width: 100%;
+	height: 10px;
+	display: flex;
+	align-items: center;
+	margin: 5px 0px;
+}
+
+.sliderWrapper::before
+{
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 5px;
+	border-radius: 9999px;
+	pointer-events: none;
+}
+
+.sliderWrapper.hue::before
+{
+	background: linear-gradient(
+		to right,
+		rgb(255, 0, 0),
+		rgb(255, 255, 0),
+		rgb(0, 255, 0),
+		rgb(0, 255, 255),
+		rgb(0, 0, 255),
+		rgb(255, 0, 255),
+		rgb(255, 0, 0)
+	);
+}
+
+.sliderWrapper.transparency::before
+{
+	background: 
+		linear-gradient(
+			to right, 
+			rgba(156, 156, 156, 0), 
+			var(--transparencySliderBG)
+		), 
+		var(--checker-8);
+}
+
+.sliderWrapper>input
+{
+	--thumb-size: 14px;
+	--thumb-color: transparent;
+	-webkit-appearance: none;
+	appearance: none;
+	position: relative;
+	z-index: 1;
+	width: calc(100% + var(--thumb-size));
+	margin: 0 calc(var(--thumb-size) / -2);
+	height: var(--thumb-size);
+	background: transparent;
+	outline: none;
+	cursor: pointer;
+}
+
+.sliderWrapper.hue>input{ --thumb-color: red; }
+.sliderWrapper.transparency>input
+{
+	--thumb-color: rgb(156, 156, 156);
+}
+
+.sliderWrapper>input::-webkit-slider-thumb
+{
+	-webkit-appearance: none;
+	appearance: none;
+	width: var(--thumb-size);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background-color: var(--thumb-color, #ffffff);
+	border: 3px solid #ffffff;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+	cursor: pointer;
+	box-sizing: border-box;
+	cursor: grab;
+}
+
+.sliderWrapper>input::-moz-range-thumb
+{
+	width: var(--thumb-size);
+	height: 20px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background-color: var(--thumb-color, #ffffff);
+	border: 3px solid #ffffff;
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.sliderWrapper>input::-webkit-slider-thumb:active { cursor: grabbing; }
+.sliderWrapper>input::-moz-range-thumb:active { cursor: grabbing; }
+
+.section
+{
+	display: flex;
+	align-items: stretch;
+	gap: 15px;
+	margin-top: 15px;
+}
+
+.eyeDropper
+{
+	width: 32px;
+	aspect-ratio: 1;
+	border-radius: 8px;
+	border: 1px solid var(--color1);
+	cursor: pointer;
+}
+
+.eyeDropper>.icon { color: var(--color1); }
+.eyeDropper:hover>.icon { color: var(--color2); }
+
+.preview
+{
+	display: flex;
+	flex: 1;
+	border-radius: 8px;
+	border: 1px solid var(--color1);
+	background: white;
+	padding: 3px;
+	cursor: pointer;
+}
+
+.preview .color
+{
+	--bg: red;
+	--underlay: #ffffff;
+	--effective-bg: color-mix(in srgb, var(--underlay), var(--overlay-color));
+
+	background: 
+	linear-gradient(
+		var(--overlay-color), 
+		var(--overlay-color)
+	), 
+	var(--checker-8);
+
+
+	border-radius: 3px;
+	text-align: center;
+	align-content: center;	
+	width: 100%;
+	color: oklch(from var(--effective-bg) clamp(0, (0.65 - l) * 1000, 1) 0 0);
+}

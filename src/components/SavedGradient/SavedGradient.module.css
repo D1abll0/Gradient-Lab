@@ -1,0 +1,67 @@
+.card
+{
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: var(--space-2);
+	min-height: 140px;
+	padding: var(--space-4);
+	border-radius: var(--radius-lg);
+	background: var(--overlay-gradient), var(--card-bg, var(--checker-16));
+}
+
+.name
+{
+	max-width: 100%;
+	align-self: flex-start;
+	padding: var(--space-1) var(--space-3);
+	border: 0;
+	border-radius: 6px;
+	background: var(--color-bg);
+	color: var(--color-text-major);
+	font-size: 12px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+.controls
+{
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.swatches
+{
+	display: flex;
+	gap: var(--space-1);
+	margin-right: auto;
+}
+
+.swatch
+{
+	width: 30px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+    box-shadow: 2px 2px 0 0 black;
+}
+
+.remove
+{
+	height: 28px;
+	padding: 0 var(--space-3);
+	border: 0;
+	border-radius: 6px;
+	background: var(--color-bg);
+	color: var(--color-text-major);
+	font-size: 12px;
+}
+
+@media (hover: hover)
+{
+	.controls { opacity: 0; transition: opacity 0.2s; }
+	.card:hover .controls { opacity: 1; }
+}

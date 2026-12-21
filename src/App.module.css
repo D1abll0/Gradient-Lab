@@ -1,0 +1,8 @@
+.main
+{
+	flex: 1;
+	width: 100%;
+	max-width: var(--page-max-w);
+	margin: 0 auto;
+	padding: var(--gutter);
+}

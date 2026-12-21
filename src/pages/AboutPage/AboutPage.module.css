@@ -1,0 +1,62 @@
+.pageContent>h1
+{
+	max-width: 24ch;
+	font-size: clamp(24px, 4vw, 48px);
+}
+
+.section1
+{
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--space-4);
+	margin-top: var(--space-6);
+}
+
+.section1>div
+{
+	min-height: 140px;
+	padding: var(--space-5);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface-1);
+}
+
+.pageContent p
+{
+	margin-top: var(--space-3);
+	font-size: var(--text-small);
+	color: var(--color-text-minor);
+}
+
+.section2
+{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-top: var(--space-5);
+	padding: var(--space-5);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface-1);
+}
+
+.section2>button
+{
+	padding: var(--space-3) var(--space-4);
+	border: 0;
+	border-radius: var(--radius);
+	background-color: var(--color-accent-1);
+	color: var(--color-on-accent);
+}
+
+.section2>button:hover
+{
+	background: var(--color-accent-2);
+	color: var(--color-text-major);
+	transition: background 200ms 0s, color 200ms 0s;
+}
+
+@media (max-width: 479px)
+{
+	.section2>button { width: 100%; }
+}
